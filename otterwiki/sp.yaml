@@ -1,0 +1,18 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: oidc
+  namespace: otterwiki
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: https-route
+  oidc:
+    provider:
+      issuer: "${OPENID_ISSUER0_URL}"
+    clientID: "${OTTER_CLIENT_ID}"
+    clientSecret: "${OTTER_CLIENT_SECRET}"
+      name: "otter-client-secret"
+    redirectURL: "https://wiki.${SECRET_DOMAIN_0}"
+    logoutPath: "/otter/logout"
